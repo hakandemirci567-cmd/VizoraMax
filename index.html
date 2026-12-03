@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070d">
+<title>VizoraMax | Her Hikâye Bir Dünyadır</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#f5b82e;
+--purple:#751bdb;
+--bg:#08070d;
+--panel:#15121d;
+--muted:#aaa5b4;
+}
+body{
+background:var(--bg);
+color:#fff;
+font-family:Arial,Helvetica,sans-serif;
+padding-bottom:85px;
+}
+header{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:10px 18px;
+background:#0c0a12;
+border-bottom:1px solid #28212f;
+position:sticky;
+top:0;
+z-index:10;
+}
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.brand img{width:125px;height:54px;object-fit:contain}
+.header-actions{display:flex;gap:17px;align-items:center}
+.header-actions button{
+background:none;border:0;color:white;
+font-size:23px;cursor:pointer;
+}
+.hero{
+min-height:440px;
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:flex-end;
+padding:30px 22px;
+background:
+radial-gradient(ellipse at 80% 20%,#7421a4 0%,transparent 40%),
+radial-gradient(ellipse at 15% 70%,#a63b12 0%,transparent 40%),
+linear-gradient(135deg,#171020,#08070d 70%);
+}
+.hero:before{
+content:"";
+position:absolute;
+width:280px;height:280px;
+right:-90px;top:35px;
+border:2px solid #f5b82e55;
+border-radius:50%;
+box-shadow:0 0 80px #a12aff55;
+}
+.hero-content{position:relative;z-index:1;max-width:450px}
+.tag{
+color:var(--gold);
+font-size:12px;
+letter-spacing:3px;
+font-weight:bold;
+margin-bottom:14px;
+}
+.hero h1{
+font-size:43px;
+line-height:1.08;
+margin-bottom:14px;
+}
+.hero p{
+color:#ddd;
+font-size:15px;
+line-height:1.6;
+margin-bottom:22px;
+}
+.gold-btn{
+background:linear-gradient(110deg,#f7c44b,#e68a16);
+color:#17100a;
+border:0;
+border-radius:7px;
+padding:14px 23px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+.section{padding:25px 17px 8px}
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:17px;
+}
+.section-heading h2{font-size:21px}
+.section-heading span{color:var(--gold);font-size:13px}
+.categories{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding-bottom:8px;
+scrollbar-width:none;
+}
+.category{
+flex-shrink:0;
+border:1px solid #393140;
+background:#17131e;
+color:white;
+padding:11px 18px;
+border-radius:30px;
+cursor:pointer;
+}
+.category.active{
+background:linear-gradient(110deg,#8a35db,#5220a0);
+border-color:transparent;
+}
+.cards{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+}
+.poster{
+height:225px;
+border-radius:10px;
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:flex-end;
+padding:13px;
+background:linear-gradient(145deg,#38205a,#15101d 60%,#8b3b22);
+}
+.poster:nth-child(2){background:linear-gradient(145deg,#192b4e,#11121c 60%,#9b3a48)}
+.poster:nth-child(3){background:linear-gradient(145deg,#664016,#21120e 65%,#a12b25)}
+.poster:nth-child(4){background:linear-gradient(145deg,#254b4b,#101b25 60%,#7033a1)}
+.poster:nth-child(5){background:linear-gradient(145deg,#51202f,#170d1b 65%,#a46c23)}
+.poster:nth-child(6){background:linear-gradient(145deg,#252c59,#100e19 65%,#792d92)}
+.poster:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent 25%,#000c 100%);
+}
+.poster-content{position:relative;z-index:1}
+.poster h3{font-size:19px;margin-bottom:6px}
+.poster small{color:#e2dce8}
+.play{
+position:absolute;
+right:13px;top:13px;
+width:36px;height:36px;
+border-radius:50%;
+background:#ffffff22;
+border:1px solid #ffffff77;
+display:grid;place-items:center;
+}
+.ad{
+margin:24px 17px;
+padding:23px 15px;
+border:1px dashed #6b536e;
+border-radius:9px;
+text-align:center;
+background:linear-gradient(120deg,#171020,#17121d);
+}
+.ad small{color:#a69cac;letter-spacing:2px}
+.ad p{margin-top:9px;color:#e5d9ee;font-size:14px}
+.ad strong{color:var(--gold)}
+footer{
+text-align:center;
+padding:30px 15px;
+border-top:1px solid #29232f;
+color:#aaa;
+font-size:12px;
+line-height:2;
+}
+.bottom-nav{
+position:fixed;
+bottom:0;left:0;right:0;
+height:70px;
+background:#100d16;
+border-top:1px solid #302638;
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:20;
+}
+.bottom-nav button{
+background:none;border:0;
+color:#aaa;
+font-size:11px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+cursor:pointer;
+}
+.bottom-nav b{font-size:21px}
+.bottom-nav .selected{color:var(--gold)}
+.search-box{
+display:none;
+padding:12px 17px;
+background:#15121d;
+}
+.search-box input{
+width:100%;padding:13px;
+border-radius:8px;
+border:1px solid #57456b;
+background:#09080d;color:white;
+font-size:15px;
+}
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:50;
+background:#000e;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.modal-box{
+background:#191321;
+border:1px solid #63468a;
+border-radius:14px;
+padding:25px;
+width:100%;
+max-width:400px;
+text-align:center;
+}
+.modal-box h2{color:var(--gold);margin-bottom:12px}
+.modal-box p{color:#ddd;line-height:1.6}
+.modal-box button{margin-top:20px}
+@media(min-width:700px){
+.hero{min-height:520px;padding:55px 7%}
+.hero h1{font-size:58px}
+.section{padding:35px 5%}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.poster{height:310px}
+.ad{margin:30px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<img src="logo.png" alt="VizoraMax">
+</div>
+<div class="header-actions">
+<button onclick="toggleSearch()" aria-label="Ara">⌕</button>
+<button onclick="showMessage('Profil özelliği yakında açılacak.')">♙</button>
+</div>
+</header>
+
+<div class="search-box" id="searchBox">
+<input id="searchInput" placeholder="Dizi veya film ara..." oninput="searchTitles()">
+</div>
+
+<section class="hero">
+<div class="hero-content">
+<div class="tag">VIZORAMAX ÖZEL YAPIM</div>
+<h1>Her Hikâye<br>Bir Dünyadır.</h1>
+<p>En heyecanlı dikey diziler, unutulmaz kısa filmler ve yepyeni hikâyeler burada başlar.</p>
+<button class="gold-btn" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">▶ Hemen Keşfet</button>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading">
+<h2>Kategoriler</h2>
+<span>Keşfet →</span>
+</div>
+<div class="categories">
+<button class="category active" onclick="filterCategory('Tümü',this)">Tümü</button>
+<button class="category" onclick="filterCategory('Aşk',this)">Aşk</button>
+<button class="category" onclick="filterCategory('Aksiyon',this)">Aksiyon</button>
+<button class="category" onclick="filterCategory('Fantastik',this)">Fantastik</button>
+<button class="category" onclick="filterCategory('Dram',this)">Dram</button>
+</div>
+</section>
+
+<section class="section" id="popular">
+<div class="section-heading">
+<h2>🔥 Popüler Diziler</h2>
+<span>Hepsini gör</span>
+</div>
+<div class="cards" id="seriesCards">
+
+<div class="poster" data-category="Fantastik" data-title="Aybar">
+<div class="play">▶</div>
+<div class="poster-content">
+<h3>AYBAR</h3>
+<small>Fantastik · Dikey Dizi</small>
+</div>
+</div>
+
+<div class="poster" data-category="Aşk" data-title="Son Mektup">
+<div class="play">▶</div>
+<div class="poster-content">
+<h3>SON MEKTUP</h3>
+<small>Aşk · Dikey Dizi</small>
+</div>
+</div>
+
+<div class="poster" data-category="Aksiyon" data-title="Karanlık Yol">
+<div class="play">▶</div>
+<div class="poster-content">
+<h3>KARANLIK YOL</h3>
+<small>Aksiyon · Dikey Dizi</small>
+</div>
+</div>
+
+<div class="poster" data-category="Dram" data-title="Kırık Hayatlar">
+<div class="play">▶</div>
+<div class="poster-content">
+<h3>KIRIK HAYATLAR</h3>
+<small>Dram · Dikey Dizi</small>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="ad">
+<small>REKLAM ALANI</small>
+<p>VizoraMax içerikleri arasında <strong>reklam alanı</strong></p>
+</div>
+
+<section class="section">
+<div class="section-heading">
+<h2>✨ Yeni Hikâyeler</h2>
+<span>Yakında</span>
+</div>
+<div class="cards">
+<div class="poster" data-category="Fantastik" data-title="Ejderin Mirası">
+<div class="poster-content">
+<h3>EJDERİN MİRASI</h3>
+<small>Fantastik · Yakında</small>
+</div>
+</div>
+<div class="poster" data-category="Aksiyon" data-title="Son Savaş">
+<div class="poster-content">
+<h3>SON SAVAŞ</h3>
+<small>Aksiyon · Yakında</small>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<strong style="color:#f5b82e">VIZORAMAX</strong><br>
+HER HİKÂYE BİR DÜNYADIR.<br>
+© 2026 VizoraMax. Tüm hakları saklıdır.
+</footer>
+
+<nav class="bottom-nav">
+<button class="selected" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Ana Sayfa</button>
+<button onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})"><b>▣</b>Diziler</button>
+<button onclick="showMessage('Yeni filmler yakında burada!')"><b>▶</b>Filmler</button>
+<button onclick="showMessage('Profil özelliği yakında açılacak.')"><b>♙</b>Profil</button>
+</nav>
+
+<div class="modal" id="messageModal" onclick="closeMessage()">
+<div class="modal-box" onclick="event.stopPropagation()">
+<h2>VIZORAMAX</h2>
+<p id="messageText"></p>
+<button class="gold-btn" onclick="closeMessage()">Tamam</button>
+</div>
+</div>
+
+<script>
+function showMessage(message){
+document.getElementById('messageText').textContent=message;
+document.getElementById('messageModal').style.display='flex';
+}
+function closeMessage(){
+document.getElementById('messageModal').style.display='none';
+}
+function toggleSearch(){
+let box=document.getElementById('searchBox');
+box.style.display=box.style.display==='block'?'none':'block';
+if(box.style.display==='block'){
+document.getElementById('searchInput').focus();
+}
+}
+function filterCategory(category,button){
+document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.poster').forEach(card=>{
+card.style.display=(category==='Tümü'||card.dataset.category===category)?'flex':'none';
+});
+}
+function searchTitles(){
+let query=document.getElementById('searchInput').value.toLocaleLowerCase('tr');
+document.querySelectorAll('.poster').forEach(card=>{
+let title=card.dataset.title.toLocaleLowerCase('tr');
+card.style.display=title.includes(query)?'flex':'none';
+});
+}
+document.querySelectorAll('.poster').forEach(card=>{
+card.addEventListener('click',()=>{
+showMessage(card.dataset.title+' dizisinin bölümleri yakında yayınlanacak.');
+});
+});
+</script>
+</body>
+</html>
